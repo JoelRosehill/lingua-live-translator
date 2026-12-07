@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lingua — Live interpretation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=4">
+</head>
+<body>
+  <section id="joinCard" class="join-shell">
+    <header class="masthead">
+      <div class="brand">Lingua<span>.</span></div>
+      <div class="masthead-note">Live interpretation</div>
+    </header>
+
+    <main class="join-main">
+      <p class="eyebrow">Listener</p>
+      <h1>Listen live.</h1>
+      <p class="lede" id="joinLede">Tap once to join the English interpretation. Headphones recommended.</p>
+
+      <button id="startButton" class="btn wide" type="button">Start listening</button>
+      <p id="joinError" class="error" role="alert"></p>
+    </main>
+
+    <footer class="foot">English · AI voice</footer>
+  </section>
+
+  <section id="live" class="live-shell hidden" aria-live="polite">
+    <header class="live-header">
+      <div class="brand">Lingua<span>.</span></div>
+      <div class="live-status">
+        <span id="statusDot" class="dot"></span>
+        <span id="roomLabel">Live</span>
+      </div>
+    </header>
+
+    <main class="caption-stage">
+      <div id="captions" class="captions"></div>
+    </main>
+
+    <footer class="live-footer">
+      <span>AI interpretation · English</span>
+      <button id="enableAudio" class="btn ghost small hidden" type="button">Enable audio</button>
+    </footer>
+  </section>
+
+  <audio id="audio" autoplay playsinline></audio>
+  <script src="/static/listener.js?v=4"></script>
+</body>
+</html>

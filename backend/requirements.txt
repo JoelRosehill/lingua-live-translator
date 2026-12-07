@@ -1,0 +1,10 @@
+# Core API + WebSocket audio — runs without GPU dependencies
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+PyJWT>=2.8,<3
+numpy>=1.26,<3
+soxr>=0.4,<1
+websockets>=12
+av>=19,<20

@@ -1,0 +1,31 @@
+# Secrets
+.env
+backend/.env
+**/.env.local
+
+# AI models (downloaded separately — see backend/README.md)
+backend/models/
+
+# Personal recordings
+backend/data/recordings/
+backend/data/*.jsonl
+
+# Logs
+logs/
+backend/logs/
+*.log
+
+# Bundled binaries
+tools/cloudflared.exe
+backend/.venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

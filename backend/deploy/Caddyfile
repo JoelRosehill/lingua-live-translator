@@ -1,0 +1,7 @@
+# Caddy — TLS + reverse proxy in front of the FastAPI gateway.
+# LiveKit media does NOT go through Caddy; the clients connect to LIVEKIT_URL directly.
+
+{$DOMAIN:localhost} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000
+}

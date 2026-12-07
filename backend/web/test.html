@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lingua — Test loop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=4">
+</head>
+<body>
+  <div class="shell test-shell">
+    <header class="masthead">
+      <div class="brand">Lingua<span>.</span></div>
+      <div class="masthead-note">Test loop</div>
+    </header>
+
+    <section id="setup" class="stack">
+      <p class="eyebrow">Diagnostics</p>
+      <h1>Test the full loop.</h1>
+      <p class="lede">Speak Latvian here. This page records, transcribes, translates, and plays the English back through the same stream listeners get.</p>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Admin key</span>
+          <input id="adminKey" class="input" type="password" placeholder="From backend/.env" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Microphone</span>
+          <select id="deviceSelect" class="input">
+            <option value="">Default microphone</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="startButton" class="btn" type="button">Start with microphone</button>
+      <p id="setupError" class="error" role="alert"></p>
+      <p class="hint">Echo cancellation is on. Use headphones if the English feeds back into the mic.</p>
+      <p class="hint">The microphone needs a secure origin: open this page at <span class="mono">http://localhost:8000/test</span> on the server machine.</p>
+
+      <div class="test-file">
+        <label class="field">
+          <span>Or replay an audio file (works on any device)</span>
+          <input id="fileInput" class="input" type="file" accept="audio/*">
+        </label>
+        <p class="hint">The file is streamed through the same microphone socket in real time.</p>
+      </div>
+    </section>
+
+    <section id="livePanel" class="hidden">
+      <div class="live-grid">
+        <div>
+          <p class="eyebrow">Test</p>
+          <h1 id="liveTitle">Recording.</h1>
+          <div class="row">
+            <button id="muteButton" class="btn ghost small" type="button">Mute output</button>
+            <button id="endButton" class="btn danger small" type="button">End test</button>
+          </div>
+        </div>
+
+        <div class="live-stats">
+          <div class="stat">
+            <span class="stat-label">Status</span>
+            <span id="connState" class="stat-value">Connecting</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Listeners</span>
+            <span id="listenerCount" class="stat-value mono">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Input</span>
+            <span id="inputTime" class="stat-value mono">0.0s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Output</span>
+            <span id="outputTime" class="stat-value mono">0.0s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Codec</span>
+            <span id="codecValue" class="stat-value mono">pcm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meter" aria-hidden="true"><div id="meterBar"></div></div>
+
+      <div class="recrow">
+        <span class="rec"><i></i>REC</span>
+        <span id="latencyNote" class="hint"></span>
+      </div>
+
+      <div id="captions" class="test-log" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="/static/test.js?v=4"></script>
+</body>
+</html>

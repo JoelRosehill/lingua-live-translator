@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lingua — Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=4">
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">Lingua<span>.</span></div>
+      <div class="masthead-note">Server</div>
+    </header>
+
+    <section id="gate" class="gate">
+      <p class="eyebrow">Control</p>
+      <h1>Server overview.</h1>
+      <p class="lede">Enter the admin key to see the live pipeline, broadcast and recordings.</p>
+
+      <form id="gateForm" class="join-form">
+        <input id="adminKey" class="input" type="password" placeholder="Admin key" autocomplete="off">
+        <button class="btn" type="submit">Unlock</button>
+      </form>
+      <p id="gateError" class="error" role="alert"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="dash-head">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h1>Server</h1>
+        </div>
+        <div class="dash-meta">
+          <span id="updated" class="hint"></span>
+          <button id="refreshButton" class="btn ghost small" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div id="stats" class="stats"></div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Broadcast</h2>
+          <span id="broadcastMeta" class="hint"></span>
+        </div>
+        <div id="broadcast" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Recordings</h2>
+          <span id="recCount" class="hint"></span>
+        </div>
+        <div id="recordings" class="list"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="/static/server.js?v=4"></script>
+</body>
+</html>

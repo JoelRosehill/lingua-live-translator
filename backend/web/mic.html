@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lingua — Speaker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=4">
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">Lingua<span>.</span></div>
+      <div class="masthead-note">Speaker</div>
+    </header>
+
+    <section id="setup" class="stack">
+      <p class="eyebrow">Broadcast</p>
+      <h1>Go live.</h1>
+      <p class="lede">Speak Latvian. Every listener hears the English interpretation in real time.</p>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Admin key</span>
+          <input id="adminKey" class="input" type="password" placeholder="From backend/.env" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Microphone</span>
+          <select id="deviceSelect" class="input">
+            <option value="">Default microphone</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="createButton" class="btn" type="button">Start broadcast</button>
+      <p id="setupError" class="error" role="alert"></p>
+    </section>
+
+    <section id="livePanel" class="hidden">
+      <div class="live-grid">
+        <div>
+          <p class="eyebrow">Broadcast</p>
+          <h1>You're live.</h1>
+          <p id="listenLink" class="listen-link"></p>
+          <div class="row">
+            <button id="copyButton" class="btn ghost small" type="button">Copy listener link</button>
+            <button id="endButton" class="btn danger small" type="button">End broadcast</button>
+          </div>
+        </div>
+
+        <div class="live-stats">
+          <div class="stat">
+            <span class="stat-label">Status</span>
+            <span id="connState" class="stat-value">Connecting</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Listening</span>
+            <span id="listenerCount" class="stat-value mono">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Duration</span>
+            <span id="timer" class="stat-value mono">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meter" aria-hidden="true"><div id="meterBar"></div></div>
+
+      <div class="recrow">
+        <span class="rec"><i></i>REC</span>
+        <span id="workerNote" class="hint hidden"></span>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/mic.js?v=4"></script>
+</body>
+</html>

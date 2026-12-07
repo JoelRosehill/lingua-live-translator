@@ -1,0 +1,14 @@
+# GPU worker only. Install after requirements.txt.
+# Python 3.12 is recommended (torch/ctranslate2 wheels lag behind new Python releases).
+
+faster-whisper>=1.0,<2
+# faster-qwen3-tts may pull qwen-tts-hf and a Transformers 5 build.
+# Do not also install the separate `qwen-tts` package: both provide `qwen_tts`.
+transformers>=4.44
+sentencepiece>=0.2
+torch>=2.5
+silero-vad>=5.1
+kokoro>=0.9
+faster-qwen3-tts>=0.1
+# Only for scripts/eval_mt.py
+sacrebleu>=2.4
